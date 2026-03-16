@@ -1,5 +1,20 @@
 @import "tailwindcss";
 
+:root {
+	--surface-page: #f3f1ea;
+	--surface-elevated: rgba(255, 255, 255, 0.88);
+	--text-strong: #17201d;
+	--text-muted: #53605a;
+	--text-soft: #73827a;
+	--border-subtle: rgba(23, 32, 29, 0.08);
+	--border-strong: rgba(23, 32, 29, 0.14);
+	--accent-strong: #1a5f4e;
+	--accent-deep: #124639;
+	--accent-ring: rgba(26, 95, 78, 0.18);
+	--shadow-soft: 0 12px 35px rgba(23, 32, 29, 0.06);
+	--shadow-card: 0 24px 60px rgba(23, 32, 29, 0.12);
+}
+
 @theme {
 	--font-sans:
 		"Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
@@ -8,9 +23,25 @@
 
 html,
 body {
-	@apply bg-white dark:bg-gray-950;
+	@apply min-h-full bg-white;
 
 	@media (prefers-color-scheme: dark) {
 		color-scheme: dark;
 	}
+}
+
+body {
+	@apply font-sans antialiased;
+	background:
+		linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0))
+		no-repeat,
+		var(--surface-page);
+	color: var(--text-strong);
+}
+
+button,
+input,
+textarea,
+select {
+	font: inherit;
 }
